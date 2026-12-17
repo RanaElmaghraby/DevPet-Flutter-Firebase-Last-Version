@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "317265249100",
+    "project_id": "petdev-rana-2006",
+    "storage_bucket": "petdev-rana-2006.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:317265249100:android:c7f85fedef71c861a0c5e9",
+        "android_client_info": {
+          "package_name": "com.example.petdev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3iTAq8fDzVftvynlaxrjOL0Ec-l_KP9g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
