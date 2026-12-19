@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'app_colors.dart';
 
 class AppTheme {
@@ -26,10 +27,7 @@ class AppTheme {
         color: AppColors.textDark,
       ),
 
-      bodyMedium: TextStyle(
-        fontSize: 16,
-        color: AppColors.textDark,
-      ),
+      bodyMedium: TextStyle(fontSize: 16, color: AppColors.textDark),
     ),
 
     elevatedButtonTheme: ElevatedButtonThemeData(
@@ -37,9 +35,7 @@ class AppTheme {
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         minimumSize: const Size(double.infinity, 50),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     ),
 
@@ -47,12 +43,8 @@ class AppTheme {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primary,
         minimumSize: const Size(double.infinity, 50),
-        side: const BorderSide(
-          color: AppColors.primary,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-        ),
+        side: const BorderSide(color: AppColors.primary),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     ),
   );

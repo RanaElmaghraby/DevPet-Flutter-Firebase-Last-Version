@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'router.dart';
 import 'theme/app_theme.dart';
@@ -11,9 +11,7 @@ class DevPetApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'DevPet',
-
       theme: AppTheme.lightTheme,
-
       routerConfig: appRouter,
     );
   }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dashboard_data.dart';
 import 'dashboard_card.dart';
 import 'dashboard_sidebar.dart';
@@ -86,7 +86,7 @@ class DashboardScreen extends StatelessWidget {
                                   padding: const EdgeInsets.all(15),
 
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.55),
+                                    color: Colors.white.withValues(alpha: 0.55),
                                     borderRadius: BorderRadius.circular(25),
                                   ),
 
@@ -204,7 +204,7 @@ class DashboardScreen extends StatelessWidget {
                                   padding: const EdgeInsets.all(18),
 
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.65),
+                                    color: Colors.white.withValues(alpha: 0.65),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
 
@@ -230,7 +230,7 @@ class DashboardScreen extends StatelessWidget {
                                           ),
 
                                           Text(
-                                            '${problemProgress} / 10',
+                                            '$problemProgress / 10',
                                             style: const TextStyle(
                                               fontWeight: FontWeight.bold,
                                               color: AppColors.primary,

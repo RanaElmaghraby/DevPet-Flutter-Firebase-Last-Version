@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_colors.dart';
 
 class BubbleAnimation extends StatefulWidget {
@@ -68,7 +68,7 @@ class _BubbleAnimationState extends State<BubbleAnimation> {
 
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.bubble.withOpacity(0.4),
+                  color: AppColors.bubble.withValues(alpha: 0.4),
                   border: Border.all(
                     color: AppColors.bubbleBorder,
                   ),
@@ -89,7 +89,7 @@ class _BubbleAnimationState extends State<BubbleAnimation> {
 
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.bubble.withOpacity(0.4),
+                  color: AppColors.bubble.withValues(alpha: 0.4),
                   border: Border.all(
                     color: AppColors.bubbleBorder,
                   ),

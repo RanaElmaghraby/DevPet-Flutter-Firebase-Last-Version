@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../utils/validators.dart';
 import '../../services/auth_service.dart';
+import '../../services/preferences_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -13,7 +14,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-
   // Form key
   final _formKey = GlobalKey<FormState>();
 
@@ -31,6 +31,27 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
 
   @override
+  void initState() {
+    super.initState();
+    _loadEmail();
+  }
+
+  // Load saved email
+  Future<void> _loadEmail() async {
+    try {
+      final email = await PreferencesService.getEmail();
+
+      if (!mounted) return;
+
+      if (_emailController.text.isEmpty) {
+        _emailController.text = email;
+      }
+    } catch (e) {
+      debugPrint('Unable to load email: $e');
+    }
+  }
+
+  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
@@ -39,7 +60,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
   // Login button action
   Future<void> _login() async {
-
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -49,18 +69,25 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     try {
+      final email = _emailController.text.trim();
 
       await _authService.login(
-        email: _emailController.text.trim(),
+        email: email,
         password: _passwordController.text,
       );
+
+      // Save email using Shared Preferences
+      try {
+        await PreferencesService.saveEmail(email);
+      } catch (e) {
+        debugPrint('Unable to save email: $e');
+      }
 
       if (!mounted) return;
 
       context.go('/dashboard');
 
     } on FirebaseAuthException catch (error) {
-
       if (!mounted) return;
 
       String message = 'Login failed. Please try again.';
@@ -83,7 +110,6 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
     } catch (error) {
-
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -93,7 +119,6 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
     } finally {
-
       if (mounted) {
         setState(() {
           _isLoading = false;
@@ -108,7 +133,6 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-
             return SingleChildScrollView(
               child: ConstrainedBox(
                 constraints: BoxConstraints(
@@ -130,8 +154,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
 
+                        children: [
                           // Page title
                           Text(
                             'Welcome Back',
@@ -152,8 +176,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextFormField(
                             controller: _emailController,
 
-                            keyboardType:
-                                TextInputType.emailAddress,
+                            keyboardType: TextInputType.emailAddress,
 
                             textInputAction: TextInputAction.next,
 
@@ -228,7 +251,6 @@ class _LoginScreenState extends State<LoginScreen> {
                               "Don't have an account? Register",
                             ),
                           ),
-
                         ],
                       ),
                     ),
